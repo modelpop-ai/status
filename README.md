@@ -7,19 +7,19 @@
 
 Every 15 minutes, GitHub Actions US runners independently probe **ModelPop AI (`https://modelpop.dev`)** production endpoints and commit the immutable results directly into this repository's Git history.
 
-## Current Status (`2026-12-08T07:55:28.001Z`)
+## Current Status (`2026-12-08T09:02:34.796Z`)
 
-- **Overall Recorded Uptime:** **`100.00%`** across `1` tracked day(s) (`35` endpoint probes)
-- **Gateway Health Avg Latency:** `434 ms`
+- **Overall Recorded Uptime:** **`100.00%`** across `1` tracked day(s) (`40` endpoint probes)
+- **Gateway Health Avg Latency:** `443 ms`
 - **Runner Environment:** `GitHub Actions (US)`
 
 | Status | Endpoint | Recorded Uptime | Latest Latency | P50 / P95 | Probes |
 | :---: | :--- | :---: | :---: | :---: | :---: |
-| 🟢 | **API Gateway & Auth (/api/status)** | `100.00%` | `453 ms` | `453 / 539 ms` | `7` |
-| 🟢 | **Live Pricing & Model Catalog (/api/pricing)** | `100.00%` | `368 ms` | `401 / 537 ms` | `7` |
-| 🟢 | **GEO & AI Agent Index (/llms.txt)** | `100.00%` | `457 ms` | `381 / 514 ms` | `7` |
-| 🟢 | **Public OpenAPI Spec (/docs/openapi.json)** | `100.00%` | `352 ms` | `392 / 485 ms` | `7` |
-| 🟢 | **Web Frontend (https://modelpop.dev/)** | `100.00%` | `448 ms` | `394 / 481 ms` | `7` |
+| 🟢 | **API Gateway & Auth (/api/status)** | `100.00%` | `505 ms` | `453 / 539 ms` | `8` |
+| 🟢 | **Live Pricing & Model Catalog (/api/pricing)** | `100.00%` | `441 ms` | `401 / 537 ms` | `8` |
+| 🟢 | **GEO & AI Agent Index (/llms.txt)** | `100.00%` | `462 ms` | `381 / 514 ms` | `8` |
+| 🟢 | **Public OpenAPI Spec (/docs/openapi.json)** | `100.00%` | `454 ms` | `392 / 485 ms` | `8` |
+| 🟢 | **Web Frontend (https://modelpop.dev/)** | `100.00%` | `463 ms` | `394 / 481 ms` | `8` |
 
 ## Verify Independently
 
