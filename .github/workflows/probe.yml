@@ -1,0 +1,40 @@
+name: Independent 15-Minute Uptime & Latency Probe
+
+on:
+  schedule:
+    - cron: '*/15 * * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: modelpop-status-probe
+  cancel-in-progress: false
+
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Run independent ModelPop AI health & latency probes
+        run: node scripts/probe.mjs
+
+      - name: Commit & push tamper-evident probe ledger
+        run: |
+          git config user.name "modelpop-uptime-bot[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add history/ docs/ README.md
+          if git diff --cached --quiet; then
+            echo "No changes to commit"
+          else
+            git commit -m "chore(status): automated 15m probe $(date -u +'%Y-%m-%dT%H:%MZ') [skip ci]"
+            git push
+          fi
