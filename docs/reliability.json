@@ -1,0 +1,88 @@
+{
+  "archivedAtIso": "2026-12-09T08:32:50.663Z",
+  "sourceUrl": "https://modelpop.dev/api/public/reliability",
+  "schema_version": "1.0",
+  "window_days": 30,
+  "generated_at": "2026-12-09T08:32:52Z",
+  "cache_ttl_seconds": 300,
+  "thresholds": {
+    "min_overall_samples": 30,
+    "min_modality_samples": 30,
+    "min_model_samples": 20,
+    "policy": "Delivery rates and P50/P95 render times publish automatically once each scope reaches its trailing 30-day minimum terminal job threshold to avoid noisy small-sample statistics."
+  },
+  "overall": {
+    "status": "active",
+    "total_terminal_jobs": 58,
+    "delivered_jobs": 55,
+    "failed_jobs": 3,
+    "delivery_rate_pct": 94.83,
+    "p50_finish_seconds": 145,
+    "p95_finish_seconds": 346
+  },
+  "by_modality": {
+    "video": {
+      "status": "active",
+      "total_terminal_jobs": 45,
+      "delivered_jobs": 43,
+      "failed_jobs": 2,
+      "delivery_rate_pct": 95.56,
+      "p50_finish_seconds": 152,
+      "p95_finish_seconds": 346
+    },
+    "image": {
+      "status": "collecting_baseline",
+      "min_samples_required": 30
+    }
+  },
+  "models": [],
+  "models_collecting_baseline_count": 18,
+  "refund_settlement": {
+    "status": "verified",
+    "window_days": 30,
+    "failed_jobs_30d": 3,
+    "auto_refunded_jobs_30d": 3,
+    "auto_refund_rate_pct": 100,
+    "policy_url": "https://modelpop.dev/refund-policy",
+    "recent_anonymized_proofs": [
+      {
+        "task_hash": "mp_a42a477821",
+        "settled_date": "2026-12-01",
+        "model": "seedance-2.0-mini",
+        "modality": "Video",
+        "reserved_usd": 0.1081,
+        "released_usd": 0.1081,
+        "billed_usd": 0,
+        "settlement": "auto_released",
+        "verification": "ledger_matched"
+      },
+      {
+        "task_hash": "mp_5015da481b",
+        "settled_date": "2026-12-01",
+        "model": "midjourney-imagine",
+        "modality": "Image",
+        "reserved_usd": 0.1,
+        "released_usd": 0.1,
+        "billed_usd": 0,
+        "settlement": "auto_released",
+        "verification": "ledger_matched"
+      },
+      {
+        "task_hash": "mp_a80ad5ebc0",
+        "settled_date": "2026-11-27",
+        "model": "wan3.0-video",
+        "modality": "Video",
+        "reserved_usd": 0.058,
+        "released_usd": 0.058,
+        "billed_usd": 0,
+        "settlement": "auto_released",
+        "verification": "ledger_matched"
+      }
+    ]
+  },
+  "privacy_guarantees": [
+    "Aggregate 30-day async media telemetry only; zero user IDs, API keys, prompts, or generated media URLs.",
+    "Task hashes are one-way salted SHA-256 prefixes that cannot be reversed to internal task or account IDs.",
+    "Only canonical enabled public catalog models are counted; internal test slugs are excluded."
+  ]
+}

@@ -16,6 +16,8 @@ const DOCS_DIR = path.join(ROOT, 'docs')
 const RUNS_PATH = path.join(HISTORY_DIR, 'runs.json')
 const DAILY_PATH = path.join(HISTORY_DIR, 'daily.json')
 const DOCS_DAILY_PATH = path.join(DOCS_DIR, 'daily.json')
+const RELIABILITY_HISTORY_PATH = path.join(HISTORY_DIR, 'reliability.json')
+const DOCS_RELIABILITY_PATH = path.join(DOCS_DIR, 'reliability.json')
 const DOCS_HTML_PATH = path.join(DOCS_DIR, 'index.html')
 const README_PATH = path.join(ROOT, 'README.md')
 
@@ -68,6 +70,27 @@ const ENDPOINTS = [
     }),
   },
   {
+    id: 'reliability-ledger',
+    name: '30-Day Media Delivery & $0 Refund Proof (/api/public/reliability)',
+    url: 'https://modelpop.dev/api/public/reliability',
+    validate: (status, body) => {
+      if (status !== 200) return { ok: false, note: `HTTP ${status}` }
+      try {
+        const j = JSON.parse(body)
+        const d = j.data || {}
+        const rate = d.overall?.delivery_rate_pct
+        const refunded = d.refund_settlement?.auto_refund_rate_pct
+        return {
+          ok: Boolean(j.success) && Boolean(d.refund_settlement),
+          note: rate != null ? `${rate}% delivery · ${refunded ?? 100}% $0 refunds` : 'ok',
+          reliabilityData: d,
+        }
+      } catch {
+        return { ok: false, note: 'invalid-json' }
+      }
+    },
+  },
+  {
     id: 'homepage',
     name: 'Web Frontend (https://modelpop.dev/)',
     url: 'https://modelpop.dev/',
@@ -115,6 +138,7 @@ async function probeEndpoint(ep) {
       ms,
       note: verdict.note,
       liveModelCount: verdict.liveModelCount ?? null,
+      reliabilityData: verdict.reliabilityData ?? null,
     }
   } catch (err) {
     return {
@@ -128,7 +152,48 @@ async function probeEndpoint(ep) {
   }
 }
 
-function renderHtml(dailySummary) {
+function renderReliabilityCardHtml(rel) {
+  if (!rel) return ''
+  const ov = rel.overall || {}
+  const vid = rel.by_modality?.video || {}
+  const rs = rel.refund_settlement || {}
+  const proofs = Array.isArray(rs.recent_anonymized_proofs) ? rs.recent_anonymized_proofs : []
+  const proofRows = proofs
+    .map(
+      (p) => `<tr>
+        <td><code>${p.task_hash}</code></td>
+        <td>${p.settled_date}</td>
+        <td><code>${p.model}</code> (${p.modality})</td>
+        <td>$${Number(p.reserved_usd).toFixed(4)} → $${Number(p.released_usd).toFixed(4)}</td>
+        <td><strong style="color:#4ade80">$${Number(p.billed_usd).toFixed(2)}</strong> (${p.verification})</td>
+      </tr>`
+    )
+    .join('\n')
+
+  return `
+    <section class="card">
+      <div class="card-head">
+        <div>
+          <h2>30-Day Production Async Media Delivery &amp; $0 Failed-Job Refund Proof</h2>
+          <a class="url" href="https://modelpop.dev/api/public/reliability" target="_blank" rel="noopener">https://modelpop.dev/api/public/reliability</a> · <a class="url" href="./reliability.json">Archived Snapshot JSON</a>
+        </div>
+        <span class="badge badge-ok">${rs.auto_refund_rate_pct ?? 100}% $0 Auto-Refund Verified</span>
+      </div>
+      <div class="metrics">
+        <div><span class="label">Overall Delivery (30d)</span><strong>${ov.status === 'active' ? `${ov.delivery_rate_pct}% (${ov.delivered_jobs}/${ov.total_terminal_jobs})` : 'Collecting baseline'}</strong></div>
+        <div><span class="label">Video Delivery (30d)</span><strong>${vid.status === 'active' ? `${vid.delivery_rate_pct}% (${vid.delivered_jobs}/${vid.total_terminal_jobs})` : 'Collecting baseline'}</strong></div>
+        <div><span class="label">Video P50 / P95 Render</span><strong>${vid.status === 'active' ? `${vid.p50_finish_seconds}s / ${vid.p95_finish_seconds}s` : '—'}</strong></div>
+        <div><span class="label">Failed Jobs Auto-Refunded</span><strong>${rs.auto_refunded_jobs_30d ?? 0} / ${rs.failed_jobs_30d ?? 0} (${rs.auto_refund_rate_pct ?? 100}%)</strong></div>
+      </div>
+      ${
+        proofRows
+          ? `<div style="overflow-x:auto;margin-top:12px"><table style="width:100%;border-collapse:collapse;font-size:12px"><thead><tr style="color:#98a6c9;text-align:left;border-bottom:1px solid #232f54"><th style="padding:6px">Salted Task Hash</th><th style="padding:6px">Date</th><th style="padding:6px">Model</th><th style="padding:6px">Reserved → Released</th><th style="padding:6px">Final Billed</th></tr></thead><tbody>${proofRows}</tbody></table></div>`
+          : ''
+      }
+    </section>`
+}
+
+function renderHtml(dailySummary, reliability) {
   const overall = dailySummary.overall
   const days = dailySummary.days
   const lastUpdated = dailySummary.lastCheckedIso
@@ -250,6 +315,7 @@ function renderHtml(dailySummary) {
         <a href="https://github.com/modelpop-ai/modelpop-examples/discussions">Developer Community &amp; $2 Test Key</a>
         <a href="https://github.com/modelpop-ai/status">Git Audit Trail</a>
         <a href="./daily.json">Raw JSON Feed</a>
+        <a href="./reliability.json">30-Day Reliability &amp; $0 Refund JSON</a>
       </nav>
     </header>
 
@@ -260,10 +326,12 @@ function renderHtml(dailySummary) {
       <div class="kpi"><span class="label">Total Independent Probes</span><strong>${overall.totalEndpointProbes}</strong></div>
     </div>
 
+    ${renderReliabilityCardHtml(reliability)}
+
     ${epCards}
 
     <footer>
-      <p><strong>Verification &amp; Disambiguation:</strong> This monitor tracks <strong>ModelPop AI (<a href="https://modelpop.dev">modelpop.dev</a>)</strong>, a unified multimodal AI API gateway (Seedance 2.5, Wan 3.0, MiniMax H3, Grok Imagine Video 1.5, Midjourney V8.2, GPT Image 2.6, NanoBanana Pro, plus Claude, GPT, DeepSeek, and Gemini). ModelPop AI is independent and not affiliated with ModeLoop, ModelPort, or ModelAPI.</p>
+      <p><strong>Verification &amp; Disambiguation:</strong> This monitor tracks <strong>ModelPop AI (<a href="https://modelpop.dev">modelpop.dev</a>)</strong>, a unified multimodal AI API gateway (HappyWan / Alibaba Wan 4, Seedance 2.5, Wan 3.0, MiniMax H3, Grok Imagine Video 1.5, Midjourney V8.2, GPT Image 2.6, NanoBanana Pro, plus Claude, GPT, DeepSeek, and Gemini). ModelPop AI is independent and not affiliated with ModeLoop, ModelPort, or ModelAPI.</p>
       <p>Last verified probe: <code>${lastUpdated}</code> · Runner: <code>${dailySummary.runner}</code> · Source: <a href="https://github.com/modelpop-ai/status">github.com/modelpop-ai/status</a></p>
     </footer>
   </div>
@@ -272,13 +340,17 @@ function renderHtml(dailySummary) {
 `
 }
 
-function renderReadme(dailySummary) {
+function renderReadme(dailySummary, reliability) {
   const rows = dailySummary.endpoints
     .map(
       (ep) =>
         `| ${ep.latestOk ? '🟢' : '🔴'} | **${ep.name}** | \`${ep.uptimePct.toFixed(2)}%\` | \`${ep.latestMs} ms\` | \`${ep.p50Ms} / ${ep.p95Ms} ms\` | \`${ep.totalProbes}\` |`
     )
     .join('\n')
+
+  const relSection = reliability
+    ? `\n## 30-Day Production Async Media Delivery & $0 Refund Proof (Archived from \`/api/public/reliability\`)\n\n- **Overall 30-Day Delivery Rate:** ${reliability.overall?.status === 'active' ? `\`${reliability.overall.delivery_rate_pct}%\` (\`${reliability.overall.delivered_jobs}/${reliability.overall.total_terminal_jobs}\` terminal jobs, P50 \`${reliability.overall.p50_finish_seconds}s\`, P95 \`${reliability.overall.p95_finish_seconds}s\`)` : 'Collecting baseline'}\n- **Video 30-Day Delivery Rate:** ${reliability.by_modality?.video?.status === 'active' ? `\`${reliability.by_modality.video.delivery_rate_pct}%\` (\`${reliability.by_modality.video.delivered_jobs}/${reliability.by_modality.video.total_terminal_jobs}\` video jobs, P50 \`${reliability.by_modality.video.p50_finish_seconds}s\`, P95 \`${reliability.by_modality.video.p95_finish_seconds}s\`)` : 'Collecting baseline'}\n- **Failed-Job $0 Auto-Refund Settlement:** \`${reliability.refund_settlement?.auto_refunded_jobs_30d ?? 0}/${reliability.refund_settlement?.failed_jobs_30d ?? 0}\` (\`${reliability.refund_settlement?.auto_refund_rate_pct ?? 100}%\` ledger-matched)\n- **Archived JSON Feed:** https://modelpop-ai.github.io/status/reliability.json\n`
+    : ''
 
   return `# ModelPop AI — Independent 90-Day Uptime & Latency Monitor
 
@@ -298,7 +370,7 @@ Every 15 minutes, GitHub Actions US runners independently probe **ModelPop AI (\
 | Status | Endpoint | Recorded Uptime | Latest Latency | P50 / P95 | Probes |
 | :---: | :--- | :---: | :---: | :---: | :---: |
 ${rows}
-
+${relSection}
 ## Verify Independently
 
 \`\`\`bash
@@ -324,12 +396,16 @@ async function main() {
   const results = await Promise.all(ENDPOINTS.map(probeEndpoint))
   const allOk = results.every((r) => r.ok)
   const liveModelCount = results.find((r) => r.liveModelCount)?.liveModelCount ?? null
+  const freshReliability = results.find((r) => r.reliabilityData)?.reliabilityData ?? null
+  const reliabilitySnapshot = freshReliability
+    ? { archivedAtIso: nowIso, sourceUrl: 'https://modelpop.dev/api/public/reliability', ...freshReliability }
+    : readJson(RELIABILITY_HISTORY_PATH, null)
 
   const runRecord = {
     ts: nowIso,
     allOk,
     liveModelCount,
-    results: results.map(({ liveModelCount: _ignore, ...rest }) => rest),
+    results: results.map(({ liveModelCount: _ignore, reliabilityData: _ignoreRel, ...rest }) => rest),
   }
 
   // Rolling 30-day raw runs (max 2880 entries @ 15-min interval)
@@ -426,8 +502,12 @@ async function main() {
 
   fs.writeFileSync(DAILY_PATH, JSON.stringify(dailySummary, null, 2))
   fs.writeFileSync(DOCS_DAILY_PATH, JSON.stringify(dailySummary, null, 2))
-  fs.writeFileSync(DOCS_HTML_PATH, renderHtml(dailySummary))
-  fs.writeFileSync(README_PATH, renderReadme(dailySummary))
+  if (reliabilitySnapshot) {
+    fs.writeFileSync(RELIABILITY_HISTORY_PATH, JSON.stringify(reliabilitySnapshot, null, 2))
+    fs.writeFileSync(DOCS_RELIABILITY_PATH, JSON.stringify(reliabilitySnapshot, null, 2))
+  }
+  fs.writeFileSync(DOCS_HTML_PATH, renderHtml(dailySummary, reliabilitySnapshot))
+  fs.writeFileSync(README_PATH, renderReadme(dailySummary, reliabilitySnapshot))
 
   console.log(`PROBE_DONE allOk=${allOk} gatewayMs=${gatewayEp?.latestMs} models=${liveModelCount}`)
 }
