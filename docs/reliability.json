@@ -1,9 +1,9 @@
 {
-  "archivedAtIso": "2026-12-10T10:45:22.941Z",
+  "archivedAtIso": "2026-12-10T12:32:22.633Z",
   "sourceUrl": "https://modelpop.dev/api/public/reliability",
   "schema_version": "1.0",
   "window_days": 30,
-  "generated_at": "2026-12-10T10:45:23Z",
+  "generated_at": "2026-12-10T12:32:23Z",
   "cache_ttl_seconds": 300,
   "thresholds": {
     "min_overall_samples": 30,
@@ -13,10 +13,10 @@
   },
   "overall": {
     "status": "active",
-    "total_terminal_jobs": 66,
-    "delivered_jobs": 63,
+    "total_terminal_jobs": 67,
+    "delivered_jobs": 64,
     "failed_jobs": 3,
-    "delivery_rate_pct": 95.45,
+    "delivery_rate_pct": 95.52,
     "p50_finish_seconds": 153,
     "p95_finish_seconds": 495
   },
@@ -36,7 +36,7 @@
     }
   },
   "models": [],
-  "models_collecting_baseline_count": 19,
+  "models_collecting_baseline_count": 20,
   "refund_settlement": {
     "status": "verified",
     "window_days": 30,
