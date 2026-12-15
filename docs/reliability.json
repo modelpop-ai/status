@@ -1,9 +1,9 @@
 {
-  "archivedAtIso": "2026-12-14T22:56:26.849Z",
+  "archivedAtIso": "2026-12-15T00:09:23.232Z",
   "sourceUrl": "https://modelpop.dev/api/public/reliability",
   "schema_version": "1.0",
   "window_days": 30,
-  "generated_at": "2026-12-14T22:56:27Z",
+  "generated_at": "2026-12-15T00:09:23Z",
   "cache_ttl_seconds": 300,
   "thresholds": {
     "min_overall_samples": 30,
