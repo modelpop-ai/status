@@ -8440,5 +8440,54 @@
         "note": "ok"
       }
     ]
+  },
+  {
+    "ts": "2026-12-17T18:17:34.473Z",
+    "allOk": true,
+    "liveModelCount": 50,
+    "results": [
+      {
+        "id": "gateway-health",
+        "status": 200,
+        "ok": true,
+        "ms": 501,
+        "note": "ok"
+      },
+      {
+        "id": "pricing-catalog",
+        "status": 200,
+        "ok": true,
+        "ms": 349,
+        "note": "50 models"
+      },
+      {
+        "id": "llms-index",
+        "status": 200,
+        "ok": true,
+        "ms": 392,
+        "note": "21538 bytes"
+      },
+      {
+        "id": "openapi-spec",
+        "status": 200,
+        "ok": true,
+        "ms": 356,
+        "note": "valid-openapi"
+      },
+      {
+        "id": "reliability-ledger",
+        "status": 200,
+        "ok": true,
+        "ms": 352,
+        "note": "91.43% delivery · 100% $0 refunds"
+      },
+      {
+        "id": "homepage",
+        "status": 200,
+        "ok": true,
+        "ms": 354,
+        "note": "ok"
+      }
+    ]
   }
 ]
