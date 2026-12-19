@@ -7,25 +7,25 @@
 
 Every 15 minutes, GitHub Actions US runners independently probe **ModelPop AI (`https://modelpop.dev`)** production endpoints and commit the immutable results directly into this repository's Git history.
 
-## Current Status (`2026-12-19T05:34:43.679Z`)
+## Current Status (`2026-12-19T06:17:12.787Z`)
 
-- **Overall Recorded Uptime:** **`100.00%`** across `12` tracked day(s) (`1294` endpoint probes)
+- **Overall Recorded Uptime:** **`100.00%`** across `12` tracked day(s) (`1300` endpoint probes)
 - **Gateway Health Avg Latency:** `472 ms`
 - **Runner Environment:** `GitHub Actions (US)`
 
 | Status | Endpoint | Recorded Uptime | Latest Latency | P50 / P95 | Probes |
 | :---: | :--- | :---: | :---: | :---: | :---: |
-| 🟢 | **API Gateway & Auth (/api/status)** | `100.00%` | `408 ms` | `467 / 716 ms` | `220` |
-| 🟢 | **Live Pricing & Model Catalog (/api/pricing)** | `100.00%` | `324 ms` | `368 / 530 ms` | `220` |
-| 🟢 | **GEO & AI Agent Index (/llms.txt)** | `100.00%` | `330 ms` | `367 / 533 ms` | `220` |
-| 🟢 | **Public OpenAPI Spec (/docs/openapi.json)** | `100.00%` | `316 ms` | `338 / 513 ms` | `220` |
-| 🟢 | **30-Day Media Delivery & $0 Refund Proof (/api/public/reliability)** | `100.00%` | `335 ms` | `361 / 584 ms` | `194` |
-| 🟢 | **Web Frontend (https://modelpop.dev/)** | `100.00%` | `333 ms` | `355 / 540 ms` | `220` |
+| 🟢 | **API Gateway & Auth (/api/status)** | `100.00%` | `418 ms` | `467 / 716 ms` | `221` |
+| 🟢 | **Live Pricing & Model Catalog (/api/pricing)** | `100.00%` | `236 ms` | `368 / 530 ms` | `221` |
+| 🟢 | **GEO & AI Agent Index (/llms.txt)** | `100.00%` | `258 ms` | `367 / 533 ms` | `221` |
+| 🟢 | **Public OpenAPI Spec (/docs/openapi.json)** | `100.00%` | `251 ms` | `338 / 513 ms` | `221` |
+| 🟢 | **30-Day Media Delivery & $0 Refund Proof (/api/public/reliability)** | `100.00%` | `264 ms` | `361 / 584 ms` | `195` |
+| 🟢 | **Web Frontend (https://modelpop.dev/)** | `100.00%` | `271 ms` | `355 / 540 ms` | `221` |
 
 ## 30-Day Production Async Media Delivery & $0 Refund Proof (Archived from `/api/public/reliability`)
 
-- **Overall 30-Day Delivery Rate:** `91.43%` (`96/105` terminal jobs, P50 `142s`, P95 `495s`)
-- **Video 30-Day Delivery Rate:** `90.79%` (`69/76` video jobs, P50 `152s`, P95 `495s`)
+- **Overall 30-Day Delivery Rate:** `91.51%` (`97/106` terminal jobs, P50 `142s`, P95 `493s`)
+- **Video 30-Day Delivery Rate:** `90.91%` (`70/77` video jobs, P50 `152s`, P95 `495s`)
 - **Failed-Job $0 Auto-Refund Settlement:** `9/9` (`100%` ledger-matched)
 - **Archived JSON Feed:** https://modelpop-ai.github.io/status/reliability.json
 
