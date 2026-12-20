@@ -1,9 +1,9 @@
 {
-  "archivedAtIso": "2026-12-20T16:37:00.703Z",
+  "archivedAtIso": "2026-12-20T17:35:52.474Z",
   "sourceUrl": "https://modelpop.dev/api/public/reliability",
   "schema_version": "1.0",
   "window_days": 30,
-  "generated_at": "2026-12-20T16:37:01Z",
+  "generated_at": "2026-12-20T17:35:52Z",
   "cache_ttl_seconds": 300,
   "thresholds": {
     "min_overall_samples": 30,
@@ -13,21 +13,21 @@
   },
   "overall": {
     "status": "active",
-    "total_terminal_jobs": 174,
-    "delivered_jobs": 161,
+    "total_terminal_jobs": 175,
+    "delivered_jobs": 162,
     "failed_jobs": 13,
-    "delivery_rate_pct": 92.53,
+    "delivery_rate_pct": 92.57,
     "p50_finish_seconds": 178,
     "p95_finish_seconds": 472
   },
   "by_modality": {
     "video": {
       "status": "active",
-      "total_terminal_jobs": 81,
-      "delivered_jobs": 74,
+      "total_terminal_jobs": 82,
+      "delivered_jobs": 75,
       "failed_jobs": 7,
-      "delivery_rate_pct": 91.36,
-      "p50_finish_seconds": 153,
+      "delivery_rate_pct": 91.46,
+      "p50_finish_seconds": 157,
       "p95_finish_seconds": 516
     },
     "image": {
