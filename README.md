@@ -7,20 +7,20 @@
 
 Every 15 minutes, GitHub Actions US runners independently probe **ModelPop AI (`https://modelpop.dev`)** production endpoints and commit the immutable results directly into this repository's Git history.
 
-## Current Status (`2026-12-20T03:10:43.106Z`)
+## Current Status (`2026-12-20T03:55:38.236Z`)
 
-- **Overall Recorded Uptime:** **`100.00%`** across `13` tracked day(s) (`1480` endpoint probes)
-- **Gateway Health Avg Latency:** `465 ms`
+- **Overall Recorded Uptime:** **`100.00%`** across `13` tracked day(s) (`1486` endpoint probes)
+- **Gateway Health Avg Latency:** `464 ms`
 - **Runner Environment:** `GitHub Actions (US)`
 
 | Status | Endpoint | Recorded Uptime | Latest Latency | P50 / P95 | Probes |
 | :---: | :--- | :---: | :---: | :---: | :---: |
-| 🟢 | **API Gateway & Auth (/api/status)** | `100.00%` | `429 ms` | `461 / 716 ms` | `251` |
-| 🟢 | **Live Pricing & Model Catalog (/api/pricing)** | `100.00%` | `363 ms` | `362 / 527 ms` | `251` |
-| 🟢 | **GEO & AI Agent Index (/llms.txt)** | `100.00%` | `330 ms` | `359 / 520 ms` | `251` |
-| 🟢 | **Public OpenAPI Spec (/docs/openapi.json)** | `100.00%` | `378 ms` | `338 / 509 ms` | `251` |
-| 🟢 | **30-Day Media Delivery & $0 Refund Proof (/api/public/reliability)** | `100.00%` | `331 ms` | `352 / 550 ms` | `225` |
-| 🟢 | **Web Frontend (https://modelpop.dev/)** | `100.00%` | `329 ms` | `351 / 540 ms` | `251` |
+| 🟢 | **API Gateway & Auth (/api/status)** | `100.00%` | `204 ms` | `460 / 716 ms` | `252` |
+| 🟢 | **Live Pricing & Model Catalog (/api/pricing)** | `100.00%` | `165 ms` | `359 / 527 ms` | `252` |
+| 🟢 | **GEO & AI Agent Index (/llms.txt)** | `100.00%` | `150 ms` | `358 / 520 ms` | `252` |
+| 🟢 | **Public OpenAPI Spec (/docs/openapi.json)** | `100.00%` | `145 ms` | `338 / 509 ms` | `252` |
+| 🟢 | **30-Day Media Delivery & $0 Refund Proof (/api/public/reliability)** | `100.00%` | `146 ms` | `352 / 550 ms` | `226` |
+| 🟢 | **Web Frontend (https://modelpop.dev/)** | `100.00%` | `159 ms` | `351 / 540 ms` | `252` |
 
 ## 30-Day Production Async Media Delivery & $0 Refund Proof (Archived from `/api/public/reliability`)
 
