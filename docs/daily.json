@@ -5,9 +5,9 @@
   "repository": "https://github.com/modelpop-ai/status",
   "dashboardUrl": "https://modelpop-ai.github.io/status/",
   "runner": "GitHub Actions (US)",
-  "lastCheckedIso": "2026-12-21T08:39:17.849Z",
+  "lastCheckedIso": "2026-12-21T09:40:18.022Z",
   "latestRun": {
-    "ts": "2026-12-21T08:39:17.849Z",
+    "ts": "2026-12-21T09:40:18.022Z",
     "allOk": true,
     "liveModelCount": 53,
     "results": [
@@ -15,52 +15,52 @@
         "id": "gateway-health",
         "status": 200,
         "ok": true,
-        "ms": 288,
+        "ms": 207,
         "note": "ok"
       },
       {
         "id": "pricing-catalog",
         "status": 200,
         "ok": true,
-        "ms": 152,
+        "ms": 124,
         "note": "53 models"
       },
       {
         "id": "llms-index",
         "status": 200,
         "ok": true,
-        "ms": 156,
+        "ms": 121,
         "note": "23733 bytes"
       },
       {
         "id": "openapi-spec",
         "status": 200,
         "ok": true,
-        "ms": 162,
+        "ms": 124,
         "note": "valid-openapi"
       },
       {
         "id": "reliability-ledger",
         "status": 200,
         "ok": true,
-        "ms": 147,
-        "note": "89.07% delivery · 100% $0 refunds"
+        "ms": 118,
+        "note": "88.77% delivery · 100% $0 refunds"
       },
       {
         "id": "homepage",
         "status": 200,
         "ok": true,
-        "ms": 162,
+        "ms": 121,
         "note": "ok"
       }
     ]
   },
   "overall": {
     "uptimePct": 100,
-    "totalEndpointProbes": 1678,
-    "totalEndpointOk": 1678,
+    "totalEndpointProbes": 1684,
+    "totalEndpointOk": 1684,
     "trackedDays": 14,
-    "gatewayAvgMs": 461,
+    "gatewayAvgMs": 460,
     "gatewayP95Ms": 716
   },
   "endpoints": [
@@ -69,81 +69,81 @@
       "name": "API Gateway & Auth (/api/status)",
       "url": "https://modelpop.dev/api/status",
       "uptimePct": 100,
-      "totalProbes": 284,
-      "okProbes": 284,
+      "totalProbes": 285,
+      "okProbes": 285,
       "latestOk": true,
       "latestStatus": 200,
-      "latestMs": 288,
+      "latestMs": 207,
       "p50Ms": 456,
       "p95Ms": 716,
-      "avgMs": 461
+      "avgMs": 460
     },
     {
       "id": "pricing-catalog",
       "name": "Live Pricing & Model Catalog (/api/pricing)",
       "url": "https://modelpop.dev/api/pricing",
       "uptimePct": 100,
-      "totalProbes": 284,
-      "okProbes": 284,
+      "totalProbes": 285,
+      "okProbes": 285,
       "latestOk": true,
       "latestStatus": 200,
-      "latestMs": 152,
+      "latestMs": 124,
       "p50Ms": 355,
       "p95Ms": 527,
-      "avgMs": 340
+      "avgMs": 339
     },
     {
       "id": "llms-index",
       "name": "GEO & AI Agent Index (/llms.txt)",
       "url": "https://modelpop.dev/llms.txt",
       "uptimePct": 100,
-      "totalProbes": 284,
-      "okProbes": 284,
+      "totalProbes": 285,
+      "okProbes": 285,
       "latestOk": true,
       "latestStatus": 200,
-      "latestMs": 156,
+      "latestMs": 121,
       "p50Ms": 353,
       "p95Ms": 520,
-      "avgMs": 348
+      "avgMs": 347
     },
     {
       "id": "openapi-spec",
       "name": "Public OpenAPI Spec (/docs/openapi.json)",
       "url": "https://modelpop.dev/docs/openapi.json",
       "uptimePct": 100,
-      "totalProbes": 284,
-      "okProbes": 284,
+      "totalProbes": 285,
+      "okProbes": 285,
       "latestOk": true,
       "latestStatus": 200,
-      "latestMs": 162,
+      "latestMs": 124,
       "p50Ms": 339,
       "p95Ms": 513,
-      "avgMs": 330
+      "avgMs": 329
     },
     {
       "id": "reliability-ledger",
       "name": "30-Day Media Delivery & $0 Refund Proof (/api/public/reliability)",
       "url": "https://modelpop.dev/api/public/reliability",
       "uptimePct": 100,
-      "totalProbes": 258,
-      "okProbes": 258,
+      "totalProbes": 259,
+      "okProbes": 259,
       "latestOk": true,
       "latestStatus": 200,
-      "latestMs": 147,
+      "latestMs": 118,
       "p50Ms": 348,
       "p95Ms": 558,
-      "avgMs": 352
+      "avgMs": 351
     },
     {
       "id": "homepage",
       "name": "Web Frontend (https://modelpop.dev/)",
       "url": "https://modelpop.dev/",
       "uptimePct": 100,
-      "totalProbes": 284,
-      "okProbes": 284,
+      "totalProbes": 285,
+      "okProbes": 285,
       "latestOk": true,
       "latestStatus": 200,
-      "latestMs": 162,
+      "latestMs": 121,
       "p50Ms": 346,
       "p95Ms": 540,
       "avgMs": 334
@@ -872,55 +872,55 @@
     },
     {
       "date": "2026-12-21",
-      "totalRuns": 8,
-      "okRuns": 8,
+      "totalRuns": 9,
+      "okRuns": 9,
       "endpoints": {
         "gateway-health": {
-          "total": 8,
-          "ok": 8,
-          "sumMs": 3162,
+          "total": 9,
+          "ok": 9,
+          "sumMs": 3369,
           "maxMs": 488,
-          "avgMs": 395,
+          "avgMs": 374,
           "uptimePct": 100
         },
         "pricing-catalog": {
-          "total": 8,
-          "ok": 8,
-          "sumMs": 2081,
+          "total": 9,
+          "ok": 9,
+          "sumMs": 2205,
           "maxMs": 388,
-          "avgMs": 260,
+          "avgMs": 245,
           "uptimePct": 100
         },
         "llms-index": {
-          "total": 8,
-          "ok": 8,
-          "sumMs": 2304,
+          "total": 9,
+          "ok": 9,
+          "sumMs": 2425,
           "maxMs": 397,
-          "avgMs": 288,
+          "avgMs": 269,
           "uptimePct": 100
         },
         "openapi-spec": {
-          "total": 8,
-          "ok": 8,
-          "sumMs": 2620,
+          "total": 9,
+          "ok": 9,
+          "sumMs": 2744,
           "maxMs": 475,
-          "avgMs": 328,
+          "avgMs": 305,
           "uptimePct": 100
         },
         "reliability-ledger": {
-          "total": 8,
-          "ok": 8,
-          "sumMs": 2046,
+          "total": 9,
+          "ok": 9,
+          "sumMs": 2164,
           "maxMs": 381,
-          "avgMs": 256,
+          "avgMs": 240,
           "uptimePct": 100
         },
         "homepage": {
-          "total": 8,
-          "ok": 8,
-          "sumMs": 2222,
+          "total": 9,
+          "ok": 9,
+          "sumMs": 2343,
           "maxMs": 382,
-          "avgMs": 278,
+          "avgMs": 260,
           "uptimePct": 100
         }
       },
