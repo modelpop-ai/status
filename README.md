@@ -7,20 +7,20 @@
 
 Every 15 minutes, GitHub Actions US runners independently probe **ModelPop AI (`https://modelpop.dev`)** production endpoints and commit the immutable results directly into this repository's Git history.
 
-## Current Status (`2026-12-23T21:21:26.343Z`)
+## Current Status (`2026-12-23T22:11:51.869Z`)
 
-- **Overall Recorded Uptime:** **`100.00%`** across `16` tracked day(s) (`2068` endpoint probes)
+- **Overall Recorded Uptime:** **`100.00%`** across `16` tracked day(s) (`2074` endpoint probes)
 - **Gateway Health Avg Latency:** `460 ms`
 - **Runner Environment:** `GitHub Actions (US)`
 
 | Status | Endpoint | Recorded Uptime | Latest Latency | P50 / P95 | Probes |
 | :---: | :--- | :---: | :---: | :---: | :---: |
-| 🟢 | **API Gateway & Auth (/api/status)** | `100.00%` | `2996 ms` | `452 / 716 ms` | `349` |
-| 🟢 | **Live Pricing & Model Catalog (/api/pricing)** | `100.00%` | `860 ms` | `349 / 530 ms` | `349` |
-| 🟢 | **GEO & AI Agent Index (/llms.txt)** | `100.00%` | `2834 ms` | `348 / 520 ms` | `349` |
-| 🟢 | **Public OpenAPI Spec (/docs/openapi.json)** | `100.00%` | `7885 ms` | `346 / 514 ms` | `349` |
-| 🟢 | **30-Day Media Delivery & $0 Refund Proof (/api/public/reliability)** | `100.00%` | `1672 ms` | `344 / 530 ms` | `323` |
-| 🟢 | **Web Frontend (https://modelpop.dev/)** | `100.00%` | `859 ms` | `329 / 540 ms` | `349` |
+| 🟢 | **API Gateway & Auth (/api/status)** | `100.00%` | `517 ms` | `452 / 716 ms` | `350` |
+| 🟢 | **Live Pricing & Model Catalog (/api/pricing)** | `100.00%` | `449 ms` | `349 / 530 ms` | `350` |
+| 🟢 | **GEO & AI Agent Index (/llms.txt)** | `100.00%` | `413 ms` | `348 / 520 ms` | `350` |
+| 🟢 | **Public OpenAPI Spec (/docs/openapi.json)** | `100.00%` | `409 ms` | `346 / 514 ms` | `350` |
+| 🟢 | **30-Day Media Delivery & $0 Refund Proof (/api/public/reliability)** | `100.00%` | `359 ms` | `344 / 530 ms` | `324` |
+| 🟢 | **Web Frontend (https://modelpop.dev/)** | `100.00%` | `365 ms` | `329 / 540 ms` | `350` |
 
 ## 30-Day Production Async Media Delivery & $0 Refund Proof (Archived from `/api/public/reliability`)
 
