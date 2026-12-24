@@ -17064,5 +17064,54 @@
         "note": "ok"
       }
     ]
+  },
+  {
+    "ts": "2026-12-24T00:18:48.665Z",
+    "allOk": true,
+    "liveModelCount": 55,
+    "results": [
+      {
+        "id": "gateway-health",
+        "status": 200,
+        "ok": true,
+        "ms": 238,
+        "note": "ok"
+      },
+      {
+        "id": "pricing-catalog",
+        "status": 200,
+        "ok": true,
+        "ms": 222,
+        "note": "55 models"
+      },
+      {
+        "id": "llms-index",
+        "status": 200,
+        "ok": true,
+        "ms": 258,
+        "note": "24744 bytes"
+      },
+      {
+        "id": "openapi-spec",
+        "status": 200,
+        "ok": true,
+        "ms": 228,
+        "note": "valid-openapi"
+      },
+      {
+        "id": "reliability-ledger",
+        "status": 200,
+        "ok": true,
+        "ms": 255,
+        "note": "89.09% delivery · 100% $0 refunds"
+      },
+      {
+        "id": "homepage",
+        "status": 200,
+        "ok": true,
+        "ms": 217,
+        "note": "ok"
+      }
+    ]
   }
 ]
