@@ -7,20 +7,20 @@
 
 Every 15 minutes, GitHub Actions US runners independently probe **ModelPop AI (`https://modelpop.dev`)** production endpoints and commit the immutable results directly into this repository's Git history.
 
-## Current Status (`2026-12-25T17:51:56.980Z`)
+## Current Status (`2026-12-25T18:42:42.561Z`)
 
-- **Overall Recorded Uptime:** **`100.00%`** across `18` tracked day(s) (`2362` endpoint probes)
+- **Overall Recorded Uptime:** **`100.00%`** across `18` tracked day(s) (`2368` endpoint probes)
 - **Gateway Health Avg Latency:** `457 ms`
 - **Runner Environment:** `GitHub Actions (US)`
 
 | Status | Endpoint | Recorded Uptime | Latest Latency | P50 / P95 | Probes |
 | :---: | :--- | :---: | :---: | :---: | :---: |
-| 🟢 | **API Gateway & Auth (/api/status)** | `100.00%` | `443 ms` | `452 / 699 ms` | `398` |
-| 🟢 | **Live Pricing & Model Catalog (/api/pricing)** | `100.00%` | `364 ms` | `343 / 527 ms` | `398` |
-| 🟢 | **GEO & AI Agent Index (/llms.txt)** | `100.00%` | `358 ms` | `344 / 514 ms` | `398` |
-| 🟢 | **Public OpenAPI Spec (/docs/openapi.json)** | `100.00%` | `370 ms` | `348 / 514 ms` | `398` |
-| 🟢 | **30-Day Media Delivery & $0 Refund Proof (/api/public/reliability)** | `100.00%` | `355 ms` | `340 / 512 ms` | `372` |
-| 🟢 | **Web Frontend (https://modelpop.dev/)** | `100.00%` | `357 ms` | `321 / 511 ms` | `398` |
+| 🟢 | **API Gateway & Auth (/api/status)** | `100.00%` | `180 ms` | `452 / 699 ms` | `399` |
+| 🟢 | **Live Pricing & Model Catalog (/api/pricing)** | `100.00%` | `144 ms` | `343 / 527 ms` | `399` |
+| 🟢 | **GEO & AI Agent Index (/llms.txt)** | `100.00%` | `149 ms` | `344 / 514 ms` | `399` |
+| 🟢 | **Public OpenAPI Spec (/docs/openapi.json)** | `100.00%` | `123 ms` | `348 / 514 ms` | `399` |
+| 🟢 | **30-Day Media Delivery & $0 Refund Proof (/api/public/reliability)** | `100.00%` | `159 ms` | `340 / 512 ms` | `373` |
+| 🟢 | **Web Frontend (https://modelpop.dev/)** | `100.00%` | `150 ms` | `321 / 511 ms` | `399` |
 
 ## 30-Day Production Async Media Delivery & $0 Refund Proof (Archived from `/api/public/reliability`)
 
