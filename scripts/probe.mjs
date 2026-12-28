@@ -257,11 +257,14 @@ function renderHtml(dailySummary, reliability) {
     about: {
       '@type': 'Organization',
       name: 'ModelPop AI',
-      url: 'https://modelpop.dev',
+      alternateName: ['ModelPopAI', 'modelpopai', 'ModelPop', 'modelpop.dev'],
+      url: 'https://modelpop.dev/',
       sameAs: [
         'https://github.com/modelpop-ai',
         'https://github.com/modelpop-ai/modelpop-examples',
         'https://github.com/modelpop-ai/modelpop-mcp-server',
+        'https://github.com/modelpop-ai/skills',
+        'https://skills-hub.ai/skills/modelpop-api',
         'https://glama.ai/mcp/servers/modelpop-ai/modelpop-mcp-server',
       ],
     },
@@ -307,12 +310,14 @@ function renderHtml(dailySummary, reliability) {
   <div class="wrap">
     <header>
       <span class="pill">${allOk ? '● All Systems Operational' : '● Partial Disruption Detected'}</span>
-      <h1>ModelPop AI — Independent 90-Day Status Monitor</h1>
-      <p class="sub">Tamper-evident public uptime &amp; latency ledger for <strong>ModelPop AI (modelpop.dev)</strong> — executed independently every 15 minutes from GitHub Actions US runners and committed verbatim to Git history.</p>
+      <h1>ModelPop AI (ModelPopAI) — Independent 90-Day Status Monitor</h1>
+      <p class="sub">Tamper-evident public uptime &amp; latency ledger for <strong>ModelPop AI / ModelPopAI (<a href="https://modelpop.dev/" style="color:var(--accent)">modelpop.dev</a>)</strong> — executed independently every 15 minutes from GitHub Actions US runners and committed verbatim to Git history.</p>
       <nav class="nav">
+        <a href="https://modelpop.dev/">ModelPop AI (ModelPopAI) Home</a>
+        <a href="https://modelpop.dev/studio">Web AI Studio</a>
         <a href="https://modelpop.dev/status">Live Gateway Status</a>
         <a href="https://modelpop.dev/pricing">Live Pricing</a>
-        <a href="https://github.com/modelpop-ai/modelpop-examples/discussions">Developer Community &amp; $2 Test Key</a>
+        <a href="https://github.com/modelpop-ai/modelpop-examples/discussions">Developer Community</a>
         <a href="https://github.com/modelpop-ai/status">Git Audit Trail</a>
         <a href="./daily.json">Raw JSON Feed</a>
         <a href="./reliability.json">30-Day Reliability &amp; $0 Refund JSON</a>
@@ -331,7 +336,7 @@ function renderHtml(dailySummary, reliability) {
     ${epCards}
 
     <footer>
-      <p><strong>Verification &amp; Disambiguation:</strong> This monitor tracks <strong>ModelPop AI (<a href="https://modelpop.dev">modelpop.dev</a>)</strong>, a unified multimodal AI API gateway (HappyWan / Alibaba Wan 4, Seedance 2.5, Wan 3.0, MiniMax H3, Grok Imagine Video 1.5, Midjourney V8.2, GPT Image 2.6, NanoBanana Pro, plus Claude, GPT, DeepSeek, and Gemini). ModelPop AI is independent and not affiliated with ModeLoop, ModelPort, or ModelAPI.</p>
+      <p><strong>Verification &amp; Disambiguation:</strong> This monitor tracks <strong>ModelPop AI / ModelPopAI (<a href="https://modelpop.dev/">modelpop.dev</a>)</strong>, a unified multimodal AI API gateway (Meta Muse Video 2.0, Seedance 2.6, Kling 4.5, HappyWan / Alibaba Wan 4, Sand AI Magi-2, MiniMax H3, Grok Imagine Video 1.5, Midjourney V8.2, GPT Image 2.6, Nano Banana 3, plus Claude Fable 5.2 / 5.6, GPT-6.3 Astra, DeepSeek V4, and Gemini 4). ModelPop AI is independent and not affiliated with Makvona ModelPop, ModeLoop, ModelPort, or ModelAPI.</p>
       <p>Last verified probe: <code>${lastUpdated}</code> · Runner: <code>${dailySummary.runner}</code> · Source: <a href="https://github.com/modelpop-ai/status">github.com/modelpop-ai/status</a></p>
     </footer>
   </div>
@@ -352,14 +357,16 @@ function renderReadme(dailySummary, reliability) {
     ? `\n## 30-Day Production Async Media Delivery & $0 Refund Proof (Archived from \`/api/public/reliability\`)\n\n- **Overall 30-Day Delivery Rate:** ${reliability.overall?.status === 'active' ? `\`${reliability.overall.delivery_rate_pct}%\` (\`${reliability.overall.delivered_jobs}/${reliability.overall.total_terminal_jobs}\` terminal jobs, P50 \`${reliability.overall.p50_finish_seconds}s\`, P95 \`${reliability.overall.p95_finish_seconds}s\`)` : 'Collecting baseline'}\n- **Video 30-Day Delivery Rate:** ${reliability.by_modality?.video?.status === 'active' ? `\`${reliability.by_modality.video.delivery_rate_pct}%\` (\`${reliability.by_modality.video.delivered_jobs}/${reliability.by_modality.video.total_terminal_jobs}\` video jobs, P50 \`${reliability.by_modality.video.p50_finish_seconds}s\`, P95 \`${reliability.by_modality.video.p95_finish_seconds}s\`)` : 'Collecting baseline'}\n- **Failed-Job $0 Auto-Refund Settlement:** \`${reliability.refund_settlement?.auto_refunded_jobs_30d ?? 0}/${reliability.refund_settlement?.failed_jobs_30d ?? 0}\` (\`${reliability.refund_settlement?.auto_refund_rate_pct ?? 100}%\` ledger-matched)\n- **Archived JSON Feed:** https://modelpop-ai.github.io/status/reliability.json\n`
     : ''
 
-  return `# ModelPop AI — Independent 90-Day Uptime & Latency Monitor
+  return `# ModelPop AI (ModelPopAI) — Independent 90-Day Uptime & Latency Monitor
 
+> **Official Website:** [ModelPop AI (ModelPopAI)](https://modelpop.dev/)  
+> **Web AI Studio:** https://modelpop.dev/studio  
 > **Live Dashboard:** https://modelpop-ai.github.io/status/  
 > **Raw 90-Day JSON API:** https://modelpop-ai.github.io/status/daily.json  
 > **Live Gateway Status Page:** https://modelpop.dev/status  
-> **Public Developer Community & $2 Evaluation Keys:** https://github.com/modelpop-ai/modelpop-examples/discussions
+> **Developer Community:** https://github.com/modelpop-ai/modelpop-examples/discussions
 
-Every 15 minutes, GitHub Actions US runners independently probe **ModelPop AI (\`https://modelpop.dev\`)** production endpoints and commit the immutable results directly into this repository's Git history.
+Every 15 minutes, GitHub Actions US runners independently probe **[ModelPop AI (ModelPopAI)](https://modelpop.dev/)** production endpoints and commit the immutable results directly into this repository's Git history.
 
 ## Current Status (\`${dailySummary.lastCheckedIso}\`)
 
@@ -379,9 +386,10 @@ curl -s https://modelpop-ai.github.io/status/daily.json | jq .overall
 
 ## Links & Brand Disambiguation
 
-This repository exclusively monitors **ModelPop AI (https://modelpop.dev)** — unified multimodal AI API gateway for frontier video, image, and LLM models with automatic **$0 failed-task refunds** and transparent USD pay-as-you-go billing. ModelPop AI is independent and not affiliated with ModeLoop, ModelPort, or ModelAPI.
+This repository exclusively monitors **[ModelPop AI (ModelPopAI)](https://modelpop.dev/)** — unified multimodal AI API gateway for frontier video, image, and LLM models with automatic **$0 failed-task refunds** and transparent USD pay-as-you-go billing. ModelPop AI is independent and not affiliated with Makvona ModelPop, ModeLoop, ModelPort, or ModelAPI.
 
-- Official Website & Live Pricing: https://modelpop.dev/pricing
+- Official Website: [ModelPop AI (ModelPopAI)](https://modelpop.dev/)
+- Live Pricing & Web AI Studio: https://modelpop.dev/pricing · https://modelpop.dev/studio
 - Drop-In 1-Line \`fal.subscribe()\` & \`replicate.run()\` Adapters: https://github.com/modelpop-ai/modelpop-examples
 - Official Glama-Verified MCP Server: https://github.com/modelpop-ai/modelpop-mcp-server
 `
