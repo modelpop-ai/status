@@ -1,9 +1,9 @@
 {
-  "archivedAtIso": "2026-12-29T15:25:40.337Z",
+  "archivedAtIso": "2026-12-29T16:21:13.467Z",
   "sourceUrl": "https://modelpop.dev/api/public/reliability",
   "schema_version": "1.0",
   "window_days": 30,
-  "generated_at": "2026-12-29T15:25:40Z",
+  "generated_at": "2026-12-29T16:21:14Z",
   "cache_ttl_seconds": 300,
   "thresholds": {
     "min_overall_samples": 30,
@@ -13,11 +13,11 @@
   },
   "overall": {
     "status": "active",
-    "total_terminal_jobs": 191,
-    "delivered_jobs": 168,
+    "total_terminal_jobs": 193,
+    "delivered_jobs": 170,
     "failed_jobs": 23,
-    "delivery_rate_pct": 87.96,
-    "p50_finish_seconds": 173,
+    "delivery_rate_pct": 88.08,
+    "p50_finish_seconds": 172,
     "p95_finish_seconds": 483
   },
   "by_modality": {
@@ -32,12 +32,12 @@
     },
     "image": {
       "status": "active",
-      "total_terminal_jobs": 138,
-      "delivered_jobs": 122,
+      "total_terminal_jobs": 140,
+      "delivered_jobs": 124,
       "failed_jobs": 16,
-      "delivery_rate_pct": 88.41,
-      "p50_finish_seconds": 169,
-      "p95_finish_seconds": 450
+      "delivery_rate_pct": 88.57,
+      "p50_finish_seconds": 163,
+      "p95_finish_seconds": 438
     }
   },
   "models": [
@@ -45,11 +45,11 @@
       "model": "midjourney-imagine",
       "modality": "Image",
       "canonical_url": "https://modelpop.dev/pricing/midjourney-imagine",
-      "total_terminal_jobs": 78,
-      "delivered_jobs": 65,
+      "total_terminal_jobs": 80,
+      "delivered_jobs": 67,
       "failed_jobs": 13,
-      "delivery_rate_pct": 83.33,
-      "p50_finish_seconds": 192,
+      "delivery_rate_pct": 83.75,
+      "p50_finish_seconds": 184,
       "p95_finish_seconds": 460
     },
     {
