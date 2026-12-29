@@ -9,20 +9,20 @@
 
 Every 15 minutes, GitHub Actions US runners independently probe **[ModelPop AI (ModelPopAI)](https://modelpop.dev/)** production endpoints and commit the immutable results directly into this repository's Git history.
 
-## Current Status (`2026-12-29T06:06:54.697Z`)
+## Current Status (`2026-12-29T07:37:38.486Z`)
 
-- **Overall Recorded Uptime:** **`100.00%`** across `22` tracked day(s) (`2962` endpoint probes)
+- **Overall Recorded Uptime:** **`100.00%`** across `22` tracked day(s) (`2968` endpoint probes)
 - **Gateway Health Avg Latency:** `463 ms`
 - **Runner Environment:** `GitHub Actions (US)`
 
 | Status | Endpoint | Recorded Uptime | Latest Latency | P50 / P95 | Probes |
 | :---: | :--- | :---: | :---: | :---: | :---: |
-| 🟢 | **API Gateway & Auth (/api/status)** | `100.00%` | `302 ms` | `449 / 716 ms` | `498` |
-| 🟢 | **Live Pricing & Model Catalog (/api/pricing)** | `100.00%` | `300 ms` | `342 / 530 ms` | `498` |
-| 🟢 | **GEO & AI Agent Index (/llms.txt)** | `100.00%` | `294 ms` | `335 / 514 ms` | `498` |
-| 🟢 | **Public OpenAPI Spec (/docs/openapi.json)** | `100.00%` | `274 ms` | `356 / 518 ms` | `498` |
-| 🟢 | **30-Day Media Delivery & $0 Refund Proof (/api/public/reliability)** | `100.00%` | `243 ms` | `335 / 530 ms` | `472` |
-| 🟢 | **Web Frontend (https://modelpop.dev/)** | `100.00%` | `245 ms` | `317 / 532 ms` | `498` |
+| 🟢 | **API Gateway & Auth (/api/status)** | `100.00%` | `445 ms` | `449 / 716 ms` | `499` |
+| 🟢 | **Live Pricing & Model Catalog (/api/pricing)** | `100.00%` | `399 ms` | `343 / 530 ms` | `499` |
+| 🟢 | **GEO & AI Agent Index (/llms.txt)** | `100.00%` | `365 ms` | `335 / 514 ms` | `499` |
+| 🟢 | **Public OpenAPI Spec (/docs/openapi.json)** | `100.00%` | `413 ms` | `356 / 518 ms` | `499` |
+| 🟢 | **30-Day Media Delivery & $0 Refund Proof (/api/public/reliability)** | `100.00%` | `361 ms` | `335 / 530 ms` | `473` |
+| 🟢 | **Web Frontend (https://modelpop.dev/)** | `100.00%` | `366 ms` | `317 / 532 ms` | `499` |
 
 ## 30-Day Production Async Media Delivery & $0 Refund Proof (Archived from `/api/public/reliability`)
 
