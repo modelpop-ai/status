@@ -1,9 +1,9 @@
 {
-  "archivedAtIso": "2026-12-30T13:58:03.862Z",
+  "archivedAtIso": "2026-12-30T20:40:26.801Z",
   "sourceUrl": "https://modelpop.dev/api/public/reliability",
   "schema_version": "1.0",
   "window_days": 30,
-  "generated_at": "2026-12-30T13:55:06Z",
+  "generated_at": "2026-12-30T20:40:27Z",
   "cache_ttl_seconds": 300,
   "thresholds": {
     "min_overall_samples": 30,
@@ -13,29 +13,29 @@
   },
   "overall": {
     "status": "active",
-    "total_terminal_jobs": 200,
-    "delivered_jobs": 175,
-    "failed_jobs": 25,
-    "delivery_rate_pct": 87.5,
-    "p50_finish_seconds": 175,
-    "p95_finish_seconds": 493
+    "total_terminal_jobs": 244,
+    "delivered_jobs": 214,
+    "failed_jobs": 30,
+    "delivery_rate_pct": 87.7,
+    "p50_finish_seconds": 197,
+    "p95_finish_seconds": 577
   },
   "by_modality": {
     "video": {
       "status": "active",
-      "total_terminal_jobs": 60,
-      "delivered_jobs": 51,
-      "failed_jobs": 9,
-      "delivery_rate_pct": 85,
-      "p50_finish_seconds": 219,
-      "p95_finish_seconds": 650
+      "total_terminal_jobs": 103,
+      "delivered_jobs": 89,
+      "failed_jobs": 14,
+      "delivery_rate_pct": 86.41,
+      "p50_finish_seconds": 368,
+      "p95_finish_seconds": 877
     },
     "image": {
       "status": "active",
-      "total_terminal_jobs": 140,
-      "delivered_jobs": 124,
+      "total_terminal_jobs": 141,
+      "delivered_jobs": 125,
       "failed_jobs": 16,
-      "delivery_rate_pct": 88.57,
+      "delivery_rate_pct": 88.65,
       "p50_finish_seconds": 163,
       "p95_finish_seconds": 438
     }
@@ -53,26 +53,92 @@
       "p95_finish_seconds": 460
     },
     {
+      "model": "happywan",
+      "modality": "Video",
+      "canonical_url": "https://modelpop.dev/pricing/happywan",
+      "total_terminal_jobs": 47,
+      "delivered_jobs": 41,
+      "failed_jobs": 6,
+      "delivery_rate_pct": 87.23,
+      "p50_finish_seconds": 439,
+      "p95_finish_seconds": 600
+    },
+    {
       "model": "nano-banana-3",
       "modality": "Image",
       "canonical_url": "https://modelpop.dev/pricing/nano-banana-3",
-      "total_terminal_jobs": 36,
-      "delivered_jobs": 33,
+      "total_terminal_jobs": 37,
+      "delivered_jobs": 34,
       "failed_jobs": 3,
-      "delivery_rate_pct": 91.67,
+      "delivery_rate_pct": 91.89,
       "p50_finish_seconds": 57,
       "p95_finish_seconds": 103
     }
   ],
-  "models_collecting_baseline_count": 15,
+  "models_collecting_baseline_count": 14,
   "refund_settlement": {
     "status": "verified",
     "window_days": 30,
-    "failed_jobs_30d": 25,
-    "auto_refunded_jobs_30d": 25,
+    "failed_jobs_30d": 30,
+    "auto_refunded_jobs_30d": 30,
     "auto_refund_rate_pct": 100,
     "policy_url": "https://modelpop.dev/refund-policy",
     "recent_anonymized_proofs": [
+      {
+        "task_hash": "mp_0dbf1cd078",
+        "settled_date": "2026-12-30",
+        "model": "muse-video-2",
+        "modality": "Video",
+        "reserved_usd": 0.16,
+        "released_usd": 0.16,
+        "billed_usd": 0,
+        "settlement": "auto_released",
+        "verification": "ledger_matched"
+      },
+      {
+        "task_hash": "mp_2f44079837",
+        "settled_date": "2026-12-30",
+        "model": "muse-video-2",
+        "modality": "Video",
+        "reserved_usd": 0.256,
+        "released_usd": 0.256,
+        "billed_usd": 0,
+        "settlement": "auto_released",
+        "verification": "ledger_matched"
+      },
+      {
+        "task_hash": "mp_c8c23541d1",
+        "settled_date": "2026-12-30",
+        "model": "muse-video-2",
+        "modality": "Video",
+        "reserved_usd": 0.16,
+        "released_usd": 0.16,
+        "billed_usd": 0,
+        "settlement": "auto_released",
+        "verification": "ledger_matched"
+      },
+      {
+        "task_hash": "mp_d90d5322f4",
+        "settled_date": "2026-12-30",
+        "model": "happywan",
+        "modality": "Video",
+        "reserved_usd": 0.28,
+        "released_usd": 0.28,
+        "billed_usd": 0,
+        "settlement": "auto_released",
+        "verification": "ledger_matched"
+      },
+      {
+        "task_hash": "mp_deb3eb66e9",
+        "settled_date": "2026-12-30",
+        "model": "seedance-2.5",
+        "modality": "Video",
+        "reserved_usd": 0.5443,
+        "released_usd": 0.5443,
+        "billed_usd": 0,
+        "settlement": "auto_released",
+        "verification": "ledger_matched"
+      },
       {
         "task_hash": "mp_a2268ca34e",
         "settled_date": "2026-12-30",
@@ -124,61 +190,6 @@
         "modality": "Video",
         "reserved_usd": 0.056,
         "released_usd": 0.056,
-        "billed_usd": 0,
-        "settlement": "auto_released",
-        "verification": "ledger_matched"
-      },
-      {
-        "task_hash": "mp_1e909bb6a8",
-        "settled_date": "2026-12-21",
-        "model": "midjourney-imagine",
-        "modality": "Image",
-        "reserved_usd": 0.045,
-        "released_usd": 0.045,
-        "billed_usd": 0,
-        "settlement": "auto_released",
-        "verification": "ledger_matched"
-      },
-      {
-        "task_hash": "mp_b7c76bd6e0",
-        "settled_date": "2026-12-21",
-        "model": "midjourney-imagine",
-        "modality": "Image",
-        "reserved_usd": 0.045,
-        "released_usd": 0.045,
-        "billed_usd": 0,
-        "settlement": "auto_released",
-        "verification": "ledger_matched"
-      },
-      {
-        "task_hash": "mp_f86522f8e4",
-        "settled_date": "2026-12-21",
-        "model": "midjourney-imagine",
-        "modality": "Image",
-        "reserved_usd": 0.045,
-        "released_usd": 0.045,
-        "billed_usd": 0,
-        "settlement": "auto_released",
-        "verification": "ledger_matched"
-      },
-      {
-        "task_hash": "mp_649823c240",
-        "settled_date": "2026-12-21",
-        "model": "midjourney-imagine",
-        "modality": "Image",
-        "reserved_usd": 0.045,
-        "released_usd": 0.045,
-        "billed_usd": 0,
-        "settlement": "auto_released",
-        "verification": "ledger_matched"
-      },
-      {
-        "task_hash": "mp_c7d9dff9c6",
-        "settled_date": "2026-12-21",
-        "model": "midjourney-imagine",
-        "modality": "Image",
-        "reserved_usd": 0.045,
-        "released_usd": 0.045,
         "billed_usd": 0,
         "settlement": "auto_released",
         "verification": "ledger_matched"
