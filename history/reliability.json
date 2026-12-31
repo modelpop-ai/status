@@ -1,9 +1,9 @@
 {
-  "archivedAtIso": "2026-12-31T16:42:38.456Z",
+  "archivedAtIso": "2026-12-31T22:18:48.407Z",
   "sourceUrl": "https://modelpop.dev/api/public/reliability",
   "schema_version": "1.0",
   "window_days": 30,
-  "generated_at": "2026-12-31T16:42:38Z",
+  "generated_at": "2026-12-31T22:18:48Z",
   "cache_ttl_seconds": 300,
   "thresholds": {
     "min_overall_samples": 30,
@@ -13,30 +13,30 @@
   },
   "overall": {
     "status": "active",
-    "total_terminal_jobs": 341,
-    "delivered_jobs": 294,
+    "total_terminal_jobs": 369,
+    "delivered_jobs": 322,
     "failed_jobs": 47,
-    "delivery_rate_pct": 86.22,
-    "p50_finish_seconds": 205,
-    "p95_finish_seconds": 577
+    "delivery_rate_pct": 87.26,
+    "p50_finish_seconds": 225,
+    "p95_finish_seconds": 600
   },
   "by_modality": {
     "video": {
       "status": "active",
-      "total_terminal_jobs": 166,
-      "delivered_jobs": 139,
+      "total_terminal_jobs": 192,
+      "delivered_jobs": 165,
       "failed_jobs": 27,
-      "delivery_rate_pct": 83.73,
-      "p50_finish_seconds": 403,
-      "p95_finish_seconds": 650
+      "delivery_rate_pct": 85.94,
+      "p50_finish_seconds": 415,
+      "p95_finish_seconds": 618
     },
     "image": {
       "status": "active",
-      "total_terminal_jobs": 175,
-      "delivered_jobs": 155,
+      "total_terminal_jobs": 177,
+      "delivered_jobs": 157,
       "failed_jobs": 20,
-      "delivery_rate_pct": 88.57,
-      "p50_finish_seconds": 116,
+      "delivery_rate_pct": 88.7,
+      "p50_finish_seconds": 114,
       "p95_finish_seconds": 396
     }
   },
@@ -45,21 +45,21 @@
       "model": "happywan",
       "modality": "Video",
       "canonical_url": "https://modelpop.dev/pricing/happywan",
-      "total_terminal_jobs": 98,
-      "delivered_jobs": 79,
+      "total_terminal_jobs": 124,
+      "delivered_jobs": 105,
       "failed_jobs": 19,
-      "delivery_rate_pct": 80.61,
-      "p50_finish_seconds": 456,
-      "p95_finish_seconds": 613
+      "delivery_rate_pct": 84.68,
+      "p50_finish_seconds": 454,
+      "p95_finish_seconds": 612
     },
     {
       "model": "midjourney-imagine",
       "modality": "Image",
       "canonical_url": "https://modelpop.dev/pricing/midjourney-imagine",
-      "total_terminal_jobs": 81,
-      "delivered_jobs": 66,
+      "total_terminal_jobs": 82,
+      "delivered_jobs": 67,
       "failed_jobs": 15,
-      "delivery_rate_pct": 81.48,
+      "delivery_rate_pct": 81.71,
       "p50_finish_seconds": 184,
       "p95_finish_seconds": 460
     },
@@ -78,8 +78,8 @@
       "model": "Seedream5.5",
       "modality": "Image",
       "canonical_url": "https://modelpop.dev/pricing/Seedream5.5",
-      "total_terminal_jobs": 20,
-      "delivered_jobs": 20,
+      "total_terminal_jobs": 21,
+      "delivered_jobs": 21,
       "failed_jobs": 0,
       "delivery_rate_pct": 100
     }
