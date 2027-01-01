@@ -1,9 +1,9 @@
 {
-  "archivedAtIso": "2027-01-01T03:05:05.131Z",
+  "archivedAtIso": "2027-01-01T11:12:57.801Z",
   "sourceUrl": "https://modelpop.dev/api/public/reliability",
   "schema_version": "1.0",
   "window_days": 30,
-  "generated_at": "2027-01-01T03:05:05Z",
+  "generated_at": "2027-01-01T11:12:58Z",
   "cache_ttl_seconds": 300,
   "thresholds": {
     "min_overall_samples": 30,
@@ -13,29 +13,29 @@
   },
   "overall": {
     "status": "active",
-    "total_terminal_jobs": 372,
-    "delivered_jobs": 325,
+    "total_terminal_jobs": 373,
+    "delivered_jobs": 326,
     "failed_jobs": 47,
-    "delivery_rate_pct": 87.37,
+    "delivery_rate_pct": 87.4,
     "p50_finish_seconds": 228,
     "p95_finish_seconds": 577
   },
   "by_modality": {
     "video": {
       "status": "active",
-      "total_terminal_jobs": 197,
-      "delivered_jobs": 170,
+      "total_terminal_jobs": 200,
+      "delivered_jobs": 173,
       "failed_jobs": 27,
-      "delivery_rate_pct": 86.29,
-      "p50_finish_seconds": 430,
+      "delivery_rate_pct": 86.5,
+      "p50_finish_seconds": 426,
       "p95_finish_seconds": 618
     },
     "image": {
       "status": "active",
-      "total_terminal_jobs": 175,
-      "delivered_jobs": 155,
+      "total_terminal_jobs": 173,
+      "delivered_jobs": 153,
       "failed_jobs": 20,
-      "delivery_rate_pct": 88.57,
+      "delivery_rate_pct": 88.44,
       "p50_finish_seconds": 114,
       "p95_finish_seconds": 396
     }
@@ -56,10 +56,10 @@
       "model": "midjourney-imagine",
       "modality": "Image",
       "canonical_url": "https://modelpop.dev/pricing/midjourney-imagine",
-      "total_terminal_jobs": 82,
-      "delivered_jobs": 67,
+      "total_terminal_jobs": 81,
+      "delivered_jobs": 66,
       "failed_jobs": 15,
-      "delivery_rate_pct": 81.71,
+      "delivery_rate_pct": 81.48,
       "p50_finish_seconds": 184,
       "p95_finish_seconds": 460
     },
@@ -73,9 +73,20 @@
       "delivery_rate_pct": 89.8,
       "p50_finish_seconds": 59,
       "p95_finish_seconds": 111
+    },
+    {
+      "model": "muse-video-2",
+      "modality": "Video",
+      "canonical_url": "https://modelpop.dev/pricing/muse-video-2",
+      "total_terminal_jobs": 21,
+      "delivered_jobs": 17,
+      "failed_jobs": 4,
+      "delivery_rate_pct": 80.95,
+      "p50_finish_seconds": 263,
+      "p95_finish_seconds": 1352
     }
   ],
-  "models_collecting_baseline_count": 17,
+  "models_collecting_baseline_count": 16,
   "refund_settlement": {
     "status": "verified",
     "window_days": 30,
