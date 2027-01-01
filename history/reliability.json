@@ -1,9 +1,9 @@
 {
-  "archivedAtIso": "2026-12-31T22:18:48.407Z",
+  "archivedAtIso": "2027-01-01T03:05:05.131Z",
   "sourceUrl": "https://modelpop.dev/api/public/reliability",
   "schema_version": "1.0",
   "window_days": 30,
-  "generated_at": "2026-12-31T22:18:48Z",
+  "generated_at": "2027-01-01T03:05:05Z",
   "cache_ttl_seconds": 300,
   "thresholds": {
     "min_overall_samples": 30,
@@ -13,29 +13,29 @@
   },
   "overall": {
     "status": "active",
-    "total_terminal_jobs": 369,
-    "delivered_jobs": 322,
+    "total_terminal_jobs": 372,
+    "delivered_jobs": 325,
     "failed_jobs": 47,
-    "delivery_rate_pct": 87.26,
-    "p50_finish_seconds": 225,
-    "p95_finish_seconds": 600
+    "delivery_rate_pct": 87.37,
+    "p50_finish_seconds": 228,
+    "p95_finish_seconds": 577
   },
   "by_modality": {
     "video": {
       "status": "active",
-      "total_terminal_jobs": 192,
-      "delivered_jobs": 165,
+      "total_terminal_jobs": 197,
+      "delivered_jobs": 170,
       "failed_jobs": 27,
-      "delivery_rate_pct": 85.94,
-      "p50_finish_seconds": 415,
+      "delivery_rate_pct": 86.29,
+      "p50_finish_seconds": 430,
       "p95_finish_seconds": 618
     },
     "image": {
       "status": "active",
-      "total_terminal_jobs": 177,
-      "delivered_jobs": 157,
+      "total_terminal_jobs": 175,
+      "delivered_jobs": 155,
       "failed_jobs": 20,
-      "delivery_rate_pct": 88.7,
+      "delivery_rate_pct": 88.57,
       "p50_finish_seconds": 114,
       "p95_finish_seconds": 396
     }
@@ -45,11 +45,11 @@
       "model": "happywan",
       "modality": "Video",
       "canonical_url": "https://modelpop.dev/pricing/happywan",
-      "total_terminal_jobs": 124,
-      "delivered_jobs": 105,
+      "total_terminal_jobs": 129,
+      "delivered_jobs": 110,
       "failed_jobs": 19,
-      "delivery_rate_pct": 84.68,
-      "p50_finish_seconds": 454,
+      "delivery_rate_pct": 85.27,
+      "p50_finish_seconds": 453,
       "p95_finish_seconds": 612
     },
     {
@@ -73,18 +73,9 @@
       "delivery_rate_pct": 89.8,
       "p50_finish_seconds": 59,
       "p95_finish_seconds": 111
-    },
-    {
-      "model": "Seedream5.5",
-      "modality": "Image",
-      "canonical_url": "https://modelpop.dev/pricing/Seedream5.5",
-      "total_terminal_jobs": 21,
-      "delivered_jobs": 21,
-      "failed_jobs": 0,
-      "delivery_rate_pct": 100
     }
   ],
-  "models_collecting_baseline_count": 16,
+  "models_collecting_baseline_count": 17,
   "refund_settlement": {
     "status": "verified",
     "window_days": 30,
