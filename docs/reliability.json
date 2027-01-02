@@ -1,9 +1,9 @@
 {
-  "archivedAtIso": "2027-01-02T07:14:28.261Z",
+  "archivedAtIso": "2027-01-02T14:39:42.958Z",
   "sourceUrl": "https://modelpop.dev/api/public/reliability",
   "schema_version": "1.0",
   "window_days": 30,
-  "generated_at": "2027-01-02T07:14:28Z",
+  "generated_at": "2027-01-02T14:36:22Z",
   "cache_ttl_seconds": 300,
   "thresholds": {
     "min_overall_samples": 30,
@@ -13,22 +13,22 @@
   },
   "overall": {
     "status": "active",
-    "total_terminal_jobs": 372,
-    "delivered_jobs": 325,
+    "total_terminal_jobs": 374,
+    "delivered_jobs": 327,
     "failed_jobs": 47,
-    "delivery_rate_pct": 87.37,
+    "delivery_rate_pct": 87.43,
     "p50_finish_seconds": 231,
-    "p95_finish_seconds": 577
+    "p95_finish_seconds": 600
   },
   "by_modality": {
     "video": {
       "status": "active",
-      "total_terminal_jobs": 203,
-      "delivered_jobs": 176,
+      "total_terminal_jobs": 205,
+      "delivered_jobs": 178,
       "failed_jobs": 27,
-      "delivery_rate_pct": 86.7,
+      "delivery_rate_pct": 86.83,
       "p50_finish_seconds": 415,
-      "p95_finish_seconds": 618
+      "p95_finish_seconds": 632
     },
     "image": {
       "status": "active",
@@ -78,10 +78,10 @@
       "model": "muse-video-2",
       "modality": "Video",
       "canonical_url": "https://modelpop.dev/pricing/muse-video-2",
-      "total_terminal_jobs": 26,
-      "delivered_jobs": 22,
+      "total_terminal_jobs": 28,
+      "delivered_jobs": 24,
       "failed_jobs": 4,
-      "delivery_rate_pct": 84.62,
+      "delivery_rate_pct": 85.71,
       "p50_finish_seconds": 261,
       "p95_finish_seconds": 1307
     }
